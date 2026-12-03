@@ -10,9 +10,10 @@ The **Admin User Time Zone** module allows each admin user to have a personal ti
 
 ## Features
 
-- Adds a `timezone` column to the `admin_user` table via a Data Patch
+- Adds a **Timezone** field to the admin user form (*System > Permissions > All Users*), with every PHP time zone identifier
+- Adds a `timezone` column to the `admin_user` table via a Schema Patch
 - Intercepts `Magento\Framework\Stdlib\DateTime\Timezone::getConfigTimezone` in the `adminhtml` area and replaces the result with the user's personal timezone when set
-- Falls back transparently to the store's configured timezone if no personal timezone is defined for the user
+- Falls back transparently to the store's configured timezone if no personal timezone is set, or if the saved value is not a valid time zone
 
 ## Installation
 
@@ -22,6 +23,7 @@ The **Admin User Time Zone** module allows each admin user to have a personal ti
     ```
 2. Enable the module:
     ```
+    bin/magento module:enable MageOS_AdminUserTimeZone
     bin/magento setup:upgrade
     ```
 
@@ -31,7 +33,7 @@ The module works automatically once installed. No store configuration is require
 
 Each admin user's timezone is stored in the `timezone` column of the `admin_user` table (`64 char`, nullable). When populated, the value overrides the global store timezone exclusively within the `adminhtml` area.
 
-To assign a timezone to an admin user, navigate to ___System > All Users___, open the desired user and set the **Timezone** field. Use any valid PHP timezone identifier (e.g. `Europe/Rome`, `America/New_York`). If left empty, the store's global timezone is used as fallback.
+To assign a timezone to an admin user, navigate to ___System > Permissions > All Users___, open the desired user and choose a value in the **Timezone** field (e.g. `Europe/Rome`, `America/New_York`). If set to *-- Use Default --*, the store's global timezone is used as fallback.
 
 ## Changelog
 

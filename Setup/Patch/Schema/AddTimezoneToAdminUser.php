@@ -1,19 +1,17 @@
 <?php
 declare(strict_types=1);
 
-namespace Vendor\AdminTimezone\Setup\Patch\Data;
+namespace MageOS\AdminUserTimeZone\Setup\Patch\Schema;
 
-use Magento\Framework\Setup\Patch\DataPatchInterface;
+use Magento\Framework\Setup\Patch\SchemaPatchInterface;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\DB\Ddl\Table;
 
-class AddTimezoneToAdminUser implements DataPatchInterface
+class AddTimezoneToAdminUser implements SchemaPatchInterface
 {
     public function __construct(
         private readonly ModuleDataSetupInterface $moduleDataSetup
-    )
-    {
-    }
+    ) {}
 
     public function apply(): void
     {
@@ -30,13 +28,6 @@ class AddTimezoneToAdminUser implements DataPatchInterface
             ]);
     }
 
-    public static function getDependencies(): array
-    {
-        return [];
-    }
-
-    public function getAliases(): array
-    {
-        return [];
-    }
+    public static function getDependencies(): array { return []; }
+    public function getAliases(): array { return []; }
 }

@@ -1,5 +1,12 @@
 <?xml version="1.0"?>
-<type name="Magento\Framework\Stdlib\DateTime\Timezone">
-    <plugin name="vendor_admin_user_timezone"
-            type="Vendor\AdminTimezone\Plugin\AdminTimezone" />
-</type>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\Stdlib\DateTime\Timezone">
+        <plugin name="mageos_admin_user_timezone"
+                type="MageOS\AdminUserTimeZone\Plugin\AdminTimezone" />
+    </type>
+    <type name="Magento\User\Block\User\Edit\Tab\Main">
+        <plugin name="mageos_admin_user_timezone_form"
+                type="MageOS\AdminUserTimeZone\Plugin\AdminUserFormPlugin" />
+    </type>
+</config>
