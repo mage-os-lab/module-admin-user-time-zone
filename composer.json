@@ -30,5 +30,10 @@
     "psr-4": {
       "MageOS\\AdminUserTimeZone\\": ""
     }
+  },
+  "config": {
+    "allow-plugins": {
+      "mage-os/composer-dependency-version-audit-plugin": false
+    }
   }
 }
