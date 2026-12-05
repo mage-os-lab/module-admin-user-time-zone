@@ -11,6 +11,12 @@
     "magento/module-backend": "^102.0.4",
     "magento/module-user": "^101.2.4"
   },
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "https://repo.mage-os.org/"
+    }
+  ],
   "authors": [
     {
       "name": "Gianluca Porta",
@@ -23,6 +29,11 @@
     ],
     "psr-4": {
       "MageOS\\AdminUserTimeZone\\": ""
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "mage-os/composer-dependency-version-audit-plugin": false
     }
   }
 }
